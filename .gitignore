@@ -1,0 +1,41 @@
+# Môi trường ảo
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+._*
+
+# Kết quả mô phỏng (không cần đưa lên Git)
+out/
+*.mp4
+*.gif
+
+# IDE
+.vscode/
+.idea/
+
+# ---- Build sản phẩm / file tạm của project
+src/template/main
+src/template/MUJOCO_LOG.TXT
+src/template/backup/
+src/template/lib/
+*.bak
+*.orig
+
+# ---- Số liệu/hình của báo cáo (báo cáo không đưa lên repo)
+data/fig_chuong4/
+
+# ---- Tài liệu tham khảo có bản quyền (chỉ trích dẫn, không phát hành lại)
+docs/luukkonen_2011_en.pdf
+docs/luukkonen_text.txt
+
+# bản backup của main.c (không dùng để build)
+src/template/main_landing_backup.c
