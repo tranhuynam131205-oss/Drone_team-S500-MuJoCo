@@ -6,6 +6,9 @@
 > against the MuJoCo C API; Python is only used to pull the `mujoco`/`glfw`
 > libraries. Result: stable 3D helix tracking (R = 1 m) with **39 mm RMSE** and
 > 4.5 mm final error.
+> *Group project (3 students): the whole software part — MuJoCo model, cascaded
+> PID in C, trajectory generation and result analysis — was implemented by the
+> author; the other members wrote the report.*
 
 Đồ án: thiết kế mô hình quadrotor S500, xây dựng bộ điều khiển PID tầng
 (cascade) bằng **C** và mô phỏng bay bám quỹ đạo trong **MuJoCo**.
@@ -120,9 +123,15 @@ Dữ liệu và đồ thị: `data/` (`flight_log.csv`, `flight_log1.csv`,
 
 ## 10. Tác giả
 
-- Họ và tên: Trần Huy Nam
-- MSV: 2023601587
-- Giảng viên hướng dẫn: ThS. Phạm Tiến Hùng
+Đồ án nhóm 3 người. **Toàn bộ phần mềm** — mô hình MuJoCo, bộ điều khiển PID tầng
+viết bằng C, sinh quỹ đạo, thu thập và phân tích dữ liệu — do một thành viên thực hiện:
+
+| Thành viên | Phụ trách |
+|---|---|
+| **Trần Huy Nam** — MSV 2023601587 | phần mềm, mô phỏng, phân tích kết quả |
+| 2 thành viên còn lại | nội dung báo cáo |
+
+Giảng viên hướng dẫn: ThS. Phạm Tiến Hùng
 
 ## 11. Giấy phép
 
