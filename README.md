@@ -123,3 +123,7 @@ Dữ liệu và đồ thị: `data/` (`flight_log.csv`, `flight_log1.csv`,
 - Họ và tên: Trần Huy Nam
 - MSV: 2023601587
 - Giảng viên hướng dẫn: ThS. Phạm Tiến Hùng
+
+## 11. Giấy phép
+
+MIT — xem [LICENSE](LICENSE).
