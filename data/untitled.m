@@ -90,7 +90,7 @@ grid on; box on;
 ylabel('roll (độ)');
 legend({'ước lượng','thực (qpos)'}, 'Location', 'northeast');
 title('(a) Góc roll');
-ylim(ax1, [-8 4]);
+ylim(ax1, [-10 6]);   % NOISE: nới giới hạn cho dữ liệu có nhiễu
 
 ax2 = nexttile;
 plot(t(m1), pitch(m1), '-', 'Color', C(1,:), 'LineWidth', 1.2); hold on;
@@ -99,7 +99,7 @@ grid on; box on;
 ylabel('pitch (độ)');
 legend({'ước lượng','thực (qpos)'}, 'Location', 'northeast');
 title('(b) Góc pitch');
-ylim(ax2, [-0.05 0.05]);
+ylim(ax2, [-0.2 0.2]);   % NOISE: nới giới hạn cho dữ liệu có nhiễu
 
 ax3 = nexttile;
 plot(t(m1), abs(roll(m1)-roll_true(m1)), '-', 'Color', C(1,:), 'LineWidth', 1.2); hold on;
@@ -109,7 +109,7 @@ ylabel('sai số (độ)');
 xlabel('thời gian (s)');
 legend({'|e_\phi|','|e_\theta|'}, 'Location', 'northeast');
 title('(c) Sai số ước lượng');
-ylim(ax3, [0 1.5]);
+ylim(ax3, [0 2]);   % NOISE: nới giới hạn cho dữ liệu có nhiễu
 
 set(ax1, 'XTickLabel', []); set(ax2, 'XTickLabel', []);
 linkaxes([ax1 ax2 ax3], 'x');
@@ -137,7 +137,7 @@ ylabel('giá trị');
 xlabel('thời gian (s)');
 legend({'x(t) (mm)','\psi(t) (độ)'}, 'Location', 'northeast');
 title('(b) Kênh x và góc hướng giữ quanh 0');
-ylim(ax2, [-0.05 0.05]);
+ylim(ax2, [-8 8]);   % NOISE: x(t) giao động ±6 mm
 
 set(ax1, 'XTickLabel', []);
 linkaxes([ax1 ax2], 'x');

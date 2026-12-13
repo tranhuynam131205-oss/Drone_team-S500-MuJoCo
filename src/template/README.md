@@ -1,3 +1,8 @@
+> **Ghi chú cho dự án này:** tài liệu dưới đây là hướng dẫn dựng template MuJoCo + C + GLFW.
+> Dự án Drone S500 dùng `run.sh` với model mặc định `../../models/S500_test.xml`, còn `main.c`
+> đã chứa toàn bộ bộ điều khiển (bộ lọc bù, PID tầng, mixer, sinh quỹ đạo, nhiễu cảm biến).
+> Xem README chính ở thư mục `drone/` để biết kết quả và cấu trúc dữ liệu.
+
 # Template MuJoCo + C + GLFW — tự mở cửa sổ 3D, không cần Python
 
 Hướng dẫn dựng lại một project **C** tối giản chạy **MuJoCo** và **tự mở cửa sổ 3D**

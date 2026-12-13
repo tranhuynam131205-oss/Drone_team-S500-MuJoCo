@@ -30,12 +30,13 @@ src/template/lib/
 *.bak
 *.orig
 
-# ---- Số liệu/hình của báo cáo (báo cáo không đưa lên repo)
-data/fig_chuong4/
-
 # ---- Tài liệu tham khảo có bản quyền (chỉ trích dẫn, không phát hành lại)
 docs/luukkonen_2011_en.pdf
 docs/luukkonen_text.txt
 
 # bản backup của main.c (không dùng để build)
 src/template/main_landing_backup.c
+
+# Bản sao lưu tạm (không đưa lên repo)
+*.bak_*
+data/fig_chuong4_old_*/

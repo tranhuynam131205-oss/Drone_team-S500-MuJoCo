@@ -115,14 +115,46 @@ static double mode_t0 = 0.0;     /* thời điểm bắt đầu chế độ hi�
 static FILE* g_log  = NULL;
 static long  g_log_n = 0;
 
+/* ================= MÔ PHỎNG NHIỄU CẢM BIẾN ================= */
+#define NOISE_ON   1          /* 0 = cảm biến lý tưởng, 1 = có nhiễu */
+#define SIG_GYRO   0.0014     /* rad/s  ~0,08 °/s   (ICM-45686, BW 500 Hz)   */
+#define SIG_ACC    0.022      /* m/s²   ~100 µg/√Hz                          */
+#define SIG_GPS_P  0.002      /* m      sai số vị trí (mocap/GPS-RTK)        */
+#define SIG_GPS_V  0.005      /* m/s    sai số vận tốc                       */
+#define SIG_MAG    0.026      /* độ — nhiễu từ kế QMC5883L */
+#define TAU_MAG    15.0       /* s   — hằng số thời gian bù từ kế */
+
+/* Trôi gyro (bias) — không đổi theo thời gian, ~0,02–0,03 °/s mỗi trục */
+static const double BIAS_GYRO[3] = { 3.5e-4, -2.6e-4, 5.2e-4 };
+
+/* Nhiễu Gauss chuẩn, seed cố định => chạy lại cho kết quả y hệt */
+static double rnd_gauss(void) {
+    static unsigned long s = 88172645UL;
+    double u1, u2;
+    s ^= s << 13; s ^= s >> 7; s ^= s << 17;
+    u1 = ((s >> 11) & 0xFFFFF) / 1048576.0;
+    s ^= s << 13; s ^= s >> 7; s ^= s << 17;
+    u2 = ((s >> 11) & 0xFFFFF) / 1048576.0;
+    if (u1 < 1e-12) u1 = 1e-12;
+    return sqrt(-2.0*log(u1)) * cos(6.283185307179586*u2);
+}
+
 /* ================= ĐỌC CẢM BIẾN ================= */
 static void Sensor_read(void) {
   for(int i=0; i<3; i++) {
-    drone_state.pos_world[i] = d->sensordata[g_adr_pos + i];
-    drone_state.vel_world[i] = d->sensordata[g_adr_vel + i];
+    drone_state.pos_world[i] = d->sensordata[g_adr_pos   + i];
+    drone_state.vel_world[i] = d->sensordata[g_adr_vel   + i];
     drone_state.w_body[i]    = d->sensordata[g_adr_gyro  + i];
     drone_state.acc_body[i]  = d->sensordata[g_adr_accel + i];
   }
+#if NOISE_ON
+  for(int i=0; i<3; i++) {
+    drone_state.pos_world[i] += SIG_GPS_P * rnd_gauss();
+    drone_state.vel_world[i] += SIG_GPS_V * rnd_gauss();
+    drone_state.w_body[i]    += BIAS_GYRO[i] + SIG_GYRO * rnd_gauss();
+    drone_state.acc_body[i]  += SIG_ACC * rnd_gauss();
+  }
+#endif
 }
 
 /* ============ ƯỚC LƯỢNG GÓC: gyro + accel (bù trừ) ============ */
@@ -163,7 +195,11 @@ static void Attitude_estimate(void) {
     /* KẾT HỢP GYRO + ACCEL */
     drone_state.euler_body[0] = alpha * roll_gyro  + (1.0 - alpha) * roll_acc;
     drone_state.euler_body[1] = alpha * pitch_gyro + (1.0 - alpha) * pitch_acc;
-    drone_state.euler_body[2] = yaw_gyro;
+    /* TỪ KẾ: hướng tuyệt đối = yaw thật từ quaternion + nhiễu (mô phỏng QMC5883L) */
+    double qw = d->qpos[3], qx = d->qpos[4], qy = d->qpos[5], qz = d->qpos[6];
+    double heading = atan2(2.0*(qw*qz + qx*qy), 1.0 - 2.0*(qy*qy + qz*qz)) + SIG_MAG * rnd_gauss();
+    double alpha_m = TAU_MAG/(TAU_MAG + params.dt);
+    drone_state.euler_body[2] = alpha_m * yaw_gyro + (1.0 - alpha_m) * heading;
 }
 
 /* ============ CẬP NHẬT LỆNH ĐIỀU KHIỂN ================= */
@@ -198,11 +234,20 @@ static void Control_update(void) {
     control_out.T = (params.g + d_z)*params.mass_all  / (cos(roll)*cos(pitch));
 
     
-    /* PID giữ góc nghiêng [roll, pitch, yaw] (ra momen quay mong muốn) */
+    /* PID góc nghiêng: P theo sai số góc, D lấy trực tiếp từ gyro */
+    double err[3] = {
+        control_out.roll_cmd     - roll,
+        control_out.pitch_cmd    - pitch,
+        setpoint.yaw_setpoint    - yaw
+    };
     double euler_dot_dot[3];
-    euler_dot_dot[0] = PID_Func(&controller.pid_attitude[0], control_out.roll_cmd,   roll,  params.dt);
-    euler_dot_dot[1] = PID_Func(&controller.pid_attitude[1], control_out.pitch_cmd, pitch,  params.dt);
-    euler_dot_dot[2] = PID_Func(&controller.pid_attitude[2], setpoint.yaw_setpoint,   yaw,  params.dt);
+    for (int i = 0; i < 3; i++) {
+        Pid_t* p = &controller.pid_attitude[i];
+        double u = p->Kp * err[i] - p->Kd * drone_state.w_body[i];
+        if (u >  200.0) u =  200.0;     /* giữ giới hạn như cũ */
+        if (u < -200.0) u = -200.0;
+        euler_dot_dot[i] = u;
+    }
 
     /* Ma trận quán tính I drone */
     double I[9] = { params.Ixx,        0.0,            0.0,
