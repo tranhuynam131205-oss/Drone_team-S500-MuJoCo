@@ -25,14 +25,14 @@ set(groot, 'defaultLineLineWidth', 0.8);
 set(groot, 'defaultAxesGridAlpha', 0.25);
 set(groot, 'defaultAxesTickDir', 'out');
 
-outDir = "fig_chuong4";
+outDir = ".";   % hình xuất ngay trong thư mục figure/
 if ~isfolder(outDir), mkdir(outDir); end
 
 %% ===== Đọc log =====
-A = readLog('flight_log_ref.csv');      % công thức hiệu chỉnh (có căn)
-B = readLog('flight_log_buggy.csv');    % công thức nguyên bản (không căn)
-N = readLog('flight_log_nodrag.csv');   % mô hình không lực cản
-I = readLog('flight_log_impulse.csv');  % xung mô-men (cảm biến lý tưởng)
+A = readLog('../flight_log_ref.csv');      % công thức hiệu chỉnh (có căn)
+B = readLog('../flight_log_buggy.csv');    % công thức nguyên bản (không căn)
+N = readLog('../flight_log_nodrag.csv');   % mô hình không lực cản
+I = readLog('../flight_log_impulse.csv');  % xung mô-men (cảm biến lý tưởng)
 
 %% ===== Hình 4.9 =====
 tau = A.t - 3;                          % log bắt đầu bằng 3 s giữ điểm xuất phát

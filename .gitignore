@@ -39,4 +39,3 @@ src/template/main_landing_backup.c
 
 # Bản sao lưu tạm (không đưa lên repo)
 *.bak_*
-data/fig_chuong4_old_*/

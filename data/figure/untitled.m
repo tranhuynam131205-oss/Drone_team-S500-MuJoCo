@@ -3,9 +3,9 @@
 clear; clc; close all;
 
 %% ===== 1. Đọc log =====
-logFile = "flight_log.csv";
+logFile = "../flight_log.csv";
 if ~isfile(logFile) || dir(logFile).bytes < 100
-    logFile = "flight_log_backup.csv";
+    logFile = "../flight_log_backup.csv";
 end
 
 opts = {'Delimiter',';','CommentStyle','#','VariableNamingRule','preserve'};
@@ -40,7 +40,7 @@ pitch_true = D.pitch_true;
 yaw_true   = D.yaw_true;
 
 %% ===== 2. Cấu hình =====
-outDir = "fig_chuong4";
+outDir = ".";   % hình xuất ngay trong thư mục figure/
 if ~isfolder(outDir), mkdir(outDir); end
 
 C = [0.1216 0.4667 0.7059;

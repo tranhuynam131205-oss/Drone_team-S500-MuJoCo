@@ -3,7 +3,7 @@
 clear; clc; close all;
 
 %% ===== Đọc log =====
-logFile = 'flight_log1.csv';
+logFile = '../flight_log1.csv';
 opts = {'Delimiter',';','CommentStyle','#','VariableNamingRule','preserve'};
 D = readtable(logFile, opts{:});
 if ~isnumeric(D.t) || all(isnan(D.t))            % thử lại nếu dấu thập phân là dấu phẩy
@@ -69,17 +69,16 @@ linkaxes([ax1 ax2], 'x');
 xlim(ax1, [0 max(t)]);
 
 %% ===== Xuất ảnh =====
-if ~isfolder('fig_chuong4'), mkdir('fig_chuong4'); end
-exportgraphics(fig, 'fig_chuong4/H4_12.png', ...
+exportgraphics(fig, 'H4_12.png', ...
     'Resolution', 300, 'BackgroundColor', 'white');
 try
-    exportgraphics(fig, 'fig_chuong4/H4_12.pdf', 'ContentType', 'image', ...
+    exportgraphics(fig, 'H4_12.pdf', 'ContentType', 'image', ...
         'Resolution', 300, 'BackgroundColor', 'white');
 catch ME
     warning('Không xuất được PDF: %s', ME.message);
 end
 try
-    savefig(fig, 'fig_chuong4/H4_12.fig');
+    savefig(fig, 'H4_12.fig');
 catch ME
     warning('Không lưu được .fig: %s', ME.message);
 end

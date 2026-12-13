@@ -72,10 +72,10 @@ drone/
 │   ├── flight_log_buggy.csv ← bản công thức roll không căn
 │   ├── flight_log_nodrag.csv← bản mô hình không lực cản
 │   ├── flight_log_impulse.csv ← thí nghiệm xung mô-men (kèm vị trí thật)
-│   ├── untitled.m           ← vẽ H4_2…H4_8
-│   ├── untitled2.m          ← vẽ H4_12 (lái tay)
-│   ├── untitled3.m          ← vẽ H4_9, H4_10, H4_11
-│   └── fig_chuong4/         ← hình chương 4 (H4_2…H4_12, png/pdf/fig)
+│   └── figure/              ← hình chương 4 (H4_2…H4_12: png/pdf/fig)
+│       ├── untitled.m       ← vẽ H4_2…H4_8
+│       ├── untitled2.m      ← vẽ H4_12 (lái tay)
+│       └── untitled3.m      ← vẽ H4_9, H4_10, H4_11
 ├── out/                     ← kết quả tạm
 ├── venv/                    ← môi trường ảo (không đưa lên Git)
 └── README.md
@@ -149,8 +149,10 @@ Mô phỏng phun nhiễu Gauss vào **lớp C** (hàm `Sensor_read()` trong `mai
 
 - Log: `data/flight_log.csv`, `data/flight_log1.csv` và 4 log đối chứng
   (`flight_log_ref/buggy/nodrag/impulse.csv`).
-- Hình chương 4: `data/fig_chuong4/` (H4_2…H4_12, mỗi hình có `.png`, `.pdf`, `.fig`).
-- Script vẽ: `untitled.m` (H4_2…H4_8), `untitled2.m` (H4_12), `untitled3.m` (H4_9–H4_11).
+- Hình chương 4: `data/figure/` (H4_2…H4_12, mỗi hình có `.png`, `.pdf`, `.fig`).
+- Script vẽ (cùng thư mục `data/figure/`): `untitled.m` (H4_2…H4_8), `untitled2.m` (H4_12),
+  `untitled3.m` (H4_9–H4_11). Chạy `cd data/figure` rồi mở script trong MATLAB — script đọc log ở
+  thư mục cha (`../flight_log*.csv`) và ghi hình ngay trong thư mục hiện tại.
 
 ## 10. Tài liệu tham khảo
 
@@ -162,8 +164,7 @@ Mô phỏng phun nhiễu Gauss vào **lớp C** (hàm `Sensor_read()` trong `mai
 ## 11. Ghi chú về repo
 
 - Không đưa lên repo: `venv/` (620 MB), sản phẩm build (`main`, `MUJOCO_LOG.TXT`),
-  file backup (`*.bak`, `main_landing_backup.c`), bản sao lưu hình cũ
-  (`fig_chuong4_old_*`).
+  file backup (`*.bak`, `main_landing_backup.c`).
 - Hình chương 4 và toàn bộ log mô phỏng **được đưa lên repo** để kiểm chứng kết quả.
 - Mesh 3D trong `models/S500/` (~38 MB) được giữ lại vì cần để mô phỏng chạy được.
 
